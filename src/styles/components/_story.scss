@@ -1,0 +1,99 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.story {
+  position: relative;
+  @include section-padding(80px, 10vw, 140px);
+
+  &__leaf {
+    position: absolute;
+    top: 8%;
+    right: 6%;
+    width: 120px;
+    opacity: 0.5;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  &__grid {
+    @include shell;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: clamp(40px, 6vw, 86px);
+    align-items: center;
+  }
+
+  &__media {
+    position: relative;
+    min-height: clamp(440px, 44vw, 540px);
+  }
+
+  &__figure {
+    position: relative;
+    width: 100%;
+    will-change: clip-path;
+  }
+
+  &__photo {
+    width: 100%;
+    @include photo-wash;
+  }
+
+  &__inset {
+    position: absolute;
+    right: -2%;
+    bottom: -2%;
+    width: 32%;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(46, 43, 37, 0.22);
+    will-change: clip-path;
+
+    img { width: 100%; @include photo-wash; }
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  &__eyebrow { @include eyebrow; }
+
+  &__title {
+    font-size: clamp(32px, 3.8vw, 50px);
+    max-width: 16ch;
+  }
+
+  &__text {
+    font-size: 17px;
+    line-height: 1.65;
+    color: $ink-body;
+    max-width: 52ch;
+  }
+
+  &__specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px 28px;
+    margin-top: 12px;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  &__spec {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 16px;
+    border-left: 2px solid rgba(122, 138, 94, 0.5);
+
+    dt { @include label-caps; }
+
+    dd {
+      font-family: $font-display;
+      font-size: 19px;
+    }
+  }
+}

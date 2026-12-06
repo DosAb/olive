@@ -1,0 +1,35 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.uses {
+  @include section-padding(64px, 7vw, 100px);
+  background: $cream-deep;
+
+  &__shell { @include shell; }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(28px, 4vw, 56px);
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__index {
+    font-family: $font-display;
+    font-size: 13px;
+    color: $accent;
+  }
+
+  &__title { font-size: 26px; }
+
+  &__text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: $ink-body;
+  }
+}

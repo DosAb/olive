@@ -1,0 +1,63 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 20px clamp(20px, 4vw, 48px);
+  transition:
+    background-color 240ms ease,
+    box-shadow 240ms ease,
+    backdrop-filter 240ms ease,
+    padding 240ms $ease-out-expo;
+
+  &--stuck {
+    padding-block: 12px;
+    background: rgba(29, 39, 20, 0.82);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(225, 238, 204, 0.14);
+
+    .nav__logo { height: 30px; }
+  }
+
+  &__brand {
+    display: block;
+    margin-right: auto;
+    flex: none;
+  }
+
+  &__logo {
+    height: 38px;
+    width: auto;
+    transition: height 240ms $ease-out-expo;
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 32px);
+
+    @include below($bp-md) { display: none; }
+  }
+
+  &__link {
+    color: $cream;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 160ms ease;
+
+    &:hover { color: $green-lighter; }
+  }
+
+  &__cta {
+    @include btn-solid;
+    flex: none;
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}

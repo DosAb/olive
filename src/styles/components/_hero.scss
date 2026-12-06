@@ -1,0 +1,136 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background: $green-darkest url('/imgs/design/hero-bg.png') center right / cover no-repeat;
+  overflow: hidden;
+
+  // On a narrow viewport `cover` scales the artwork up enough that a
+  // right-pinned position pushes the bottle off-frame. Easing the
+  // horizontal position back brings the whole bottle into the crop.
+  @include below($bp-md) {
+    background-position: 80% center;
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      96deg,
+      rgba(20, 29, 13, 0.94) 0%,
+      rgba(20, 29, 13, 0.72) 38%,
+      rgba(20, 29, 13, 0.1) 62%,
+      rgba(20, 29, 13, 0) 80%
+    );
+
+    // The copy stacks above the bottle on mobile rather than beside it,
+    // so the scrim turns vertical: dark behind the text, clear below it.
+    @include below($bp-md) {
+      background: linear-gradient(
+        180deg,
+        rgba(20, 29, 13, 0.95) 0%,
+        rgba(20, 29, 13, 0.88) 26%,
+        rgba(20, 29, 13, 0.3) 48%,
+        rgba(20, 29, 13, 0) 62%
+      );
+    }
+  }
+
+  &__shell {
+    @include shell;
+    position: relative;
+    padding: 132px clamp(20px, 4vw, 48px) 92px;
+
+    // Clear space under the copy so the bottle isn't sitting behind it.
+    @include below($bp-md) {
+      padding-top: 116px;
+      padding-bottom: clamp(200px, 52vw, 300px);
+    }
+  }
+
+  &__body {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 26px;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    border-radius: $radius-pill;
+    border: 1px solid rgba(225, 238, 204, 0.28);
+    background: rgba(39, 46, 27, 0.4);
+    color: $green-lighter;
+    @include eyebrow($green-lighter);
+  }
+
+  &__title {
+    font-size: clamp(42px, 6.4vw, 84px);
+    color: $cream-light;
+  }
+
+  &__lede {
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.6;
+    color: rgba(245, 234, 216, 0.8);
+    max-width: 520px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 6px;
+  }
+
+  &__cta {
+    @include btn-solid;
+    padding: 14px 26px;
+    font-size: 15px;
+  }
+
+  &__cta--ghost {
+    @include btn-ghost;
+    padding: 14px 26px;
+    font-size: 15px;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(225, 238, 204, 0.18);
+    width: 100%;
+    max-width: 560px;
+  }
+
+  &__meta-label {
+    color: $cream;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__meta-item {
+    color: rgba(245, 234, 216, 0.62);
+    font-size: 13px;
+  }
+
+  &__dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(245, 234, 216, 0.35);
+  }
+}

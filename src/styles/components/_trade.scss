@@ -1,0 +1,101 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.trade {
+  padding: 0 clamp(20px, 4vw, 48px) clamp(72px, 8vw, 110px);
+
+  &__card {
+    position: relative;
+    @include shell;
+    padding: clamp(48px, 6vw, 84px) clamp(28px, 5vw, 72px);
+    border-radius: $radius-hero;
+    background: $green-panel;
+    overflow: hidden;
+  }
+
+  &__leaf {
+    position: absolute;
+    top: -20px;
+    right: 40px;
+    width: 150px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  &__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  &__title {
+    font-size: clamp(30px, 3.6vw, 46px);
+    color: $cream-light;
+    max-width: 20ch;
+  }
+
+  &__lede {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(245, 234, 216, 0.72);
+    max-width: 44ch;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__input {
+    flex: 1 1 200px;
+    min-height: 50px;
+    padding: 0 20px;
+    border-radius: $radius-pill;
+    border: 1px solid rgba(225, 238, 204, 0.26);
+    background: rgba(249, 244, 237, 0.07);
+    color: $cream-light;
+    font-size: 15px;
+    caret-color: $accent-light;
+    transition: border-color 180ms ease, background-color 180ms ease;
+
+    &::placeholder { color: rgba(245, 234, 216, 0.45); }
+    &:hover { border-color: rgba(225, 238, 204, 0.5); }
+    &:focus { border-color: $accent-light; }
+  }
+
+  &__submit {
+    @include btn-solid;
+    flex: none;
+    min-height: 50px;
+    padding: 0 28px;
+    font-size: 15px;
+  }
+
+  &__fineprint {
+    font-size: 12px;
+    color: rgba(245, 234, 216, 0.5);
+    padding-left: 20px;
+  }
+
+  &__sent {
+    font-size: 14px;
+    color: $green-light;
+    padding-left: 20px;
+  }
+}

@@ -1,0 +1,30 @@
+// ── Nostro ──────────────────────────────────────────────────
+// Entry point. Abstracts first (no output), then base, then
+// component partials in document order.
+// ────────────────────────────────────────────────────────────
+
+@use 'abstracts/tokens';
+@use 'abstracts/mixins';
+
+@use 'base/reset';
+@use 'base/typography';
+
+@use 'components/nav';
+@use 'components/hero';
+@use 'components/story';
+@use 'components/quality';
+@use 'components/sizes';
+@use 'components/uses';
+@use 'components/faq';
+@use 'components/trade';
+@use 'components/footer';
+
+.page {
+  position: relative;
+  overflow-x: clip;
+  background: var(--cream);
+}
+
+// Reveal state is owned entirely by GSAP (`gsap.from` sets the starting
+// values on render), so nothing here hides content — without JS the page
+// stays fully readable.

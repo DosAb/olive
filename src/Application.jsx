@@ -1,18 +1,27 @@
-import Hero from "./hero/Hero"
-import Slider from "./components/Slider"
-import Products from "./Products"
-import Info from "./components/Info"
-import Footer from "./components/Footer"
-import Features from "./components/Features"
+import Nav from './sections/Nav'
+import Hero from './sections/Hero'
+import Story from './sections/Story'
+import Quality from './sections/Quality'
+import Sizes from './sections/Sizes'
+import Uses from './sections/Uses'
+import Faq from './sections/Faq'
+import Trade from './sections/Trade'
+import Footer from './sections/Footer'
 
-export default function Application()
-{
-    return <>
+export default function Application() {
+  return (
+    <div className="page">
+      <Nav />
+      <main>
         <Hero />
-        <Products />
-        <Features />
-        <Slider />
-        <Info />
-        <Footer />
-    </>
+        <Story />
+        <Quality />
+        <Sizes />
+        <Uses />
+        <Faq />
+        <Trade />
+      </main>
+      <Footer />
+    </div>
+  )
 }

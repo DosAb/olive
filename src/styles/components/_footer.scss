@@ -1,0 +1,77 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.footer {
+  padding: clamp(56px, 6vw, 80px) clamp(20px, 4vw, 48px) 40px;
+  background: $green-darkest;
+  color: rgba(245, 234, 216, 0.72);
+
+  &__shell {
+    @include shell;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  &__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 40px;
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    max-width: 280px;
+
+    img { height: 44px; width: auto; }
+
+    p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(245, 234, 216, 0.6);
+    }
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__heading {
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $green-light;
+  }
+
+  &__link {
+    color: rgba(245, 234, 216, 0.72);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 160ms ease;
+
+    &:hover { color: $cream-light; }
+  }
+
+  &__hours {
+    font-size: 14px;
+    color: rgba(245, 234, 216, 0.6);
+  }
+
+  &__legal {
+    padding-top: 28px;
+    border-top: 1px solid rgba(225, 238, 204, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: rgba(245, 234, 216, 0.4);
+  }
+}

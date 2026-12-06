@@ -1,0 +1,81 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+.faq {
+  @include section-padding;
+
+  &__grid {
+    @include shell;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  &__eyebrow { @include eyebrow; }
+
+  &__title { font-size: clamp(30px, 3.6vw, 46px); }
+
+  &__lede {
+    font-size: 16px;
+    line-height: 1.6;
+    color: $ink-muted;
+    max-width: 34ch;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(32, 30, 29, 0.14);
+  }
+
+  &__item { border-bottom: 1px solid rgba(32, 30, 29, 0.14); }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 22px 4px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-family: $font-display;
+    font-size: 19px;
+    color: $ink;
+    transition: color 160ms ease;
+
+    &:hover { color: $accent-deep; }
+
+    span { flex: 1; }
+
+    svg {
+      flex: none;
+      transition: transform 240ms $ease-smooth;
+    }
+
+    &[aria-expanded='true'] svg { transform: rotate(45deg); }
+  }
+
+  &__panel {
+    height: 0;
+    overflow: hidden;
+    transition: height 280ms $ease-smooth;
+
+    p {
+      padding: 0 4px 24px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: $ink-body;
+      max-width: 56ch;
+    }
+  }
+}

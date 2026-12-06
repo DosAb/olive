@@ -1,0 +1,77 @@
+@use 'tokens' as *;
+
+// Fluid clamp helper for the values used across the canvas
+@mixin section-padding($min: 80px, $pref: 10vw, $max: 132px) {
+  padding: clamp($min, $pref, $max) clamp(20px, 4vw, 48px);
+}
+
+@mixin shell($width: $max-width) {
+  width: 100%;
+  max-width: $width;
+  margin-inline: auto;
+}
+
+@mixin eyebrow($color: $accent) {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color;
+}
+
+@mixin label-caps($color: $ink-faint) {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color;
+}
+
+// The canvas's two button treatments
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: $radius-pill;
+  font-family: $font-display;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  transition:
+    transform 140ms $ease-out-expo,
+    background-color 160ms ease,
+    border-color 160ms ease;
+
+  &:active { transform: scale(0.97); }
+}
+
+@mixin btn-solid {
+  @include btn-base;
+  background: $accent;
+  color: $cream-light;
+
+  &:hover { background: $accent-hover; color: $cream-light; }
+}
+
+@mixin btn-ghost {
+  @include btn-base;
+  border: 1px solid rgba(225, 238, 204, 0.34);
+  background: transparent;
+  color: $cream;
+
+  &:hover { background: rgba(245, 234, 216, 0.1); color: $cream; }
+}
+
+@mixin below($bp) {
+  @media (max-width: $bp) { @content; }
+}
+
+@mixin above($bp) {
+  @media (min-width: $bp + 1px) { @content; }
+}
+
+// Photographs sit back into the page; product renders stay untouched.
+@mixin photo-wash {
+  filter: saturate(0.72) contrast(0.9) brightness(1.06);
+}

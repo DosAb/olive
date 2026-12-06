@@ -1,0 +1,60 @@
+// ─────────────────────────────────────────────────────────────
+// Nostro — design tokens
+// Mirrors the "organic" design system from the Claude Design canvas.
+// ─────────────────────────────────────────────────────────────
+
+// Surfaces
+$cream:            #f5ead8; // page background
+$cream-deep:       #ebddc5; // raised cards / alternating band
+$cream-light:      #f9f4ed; // text on dark
+
+// Ink
+$ink:              #201e1d; // headings
+$ink-body:         #474238; // body copy
+$ink-muted:        #645c50; // secondary copy
+$ink-faint:        #82796a; // labels
+$ink-fainter:      #a19786; // hints
+
+// Greens
+$green-darkest:    #1d2714; // hero / footer
+$green-dark:       #232d18; // quality band
+$green-panel:      #272e1b; // trade card
+$green-olive:      #7a8a5e; // rules, shadows
+$green-light:      #ccdbb2; // eyebrow on dark
+$green-lighter:    #e1eecc; // nav hover
+
+// Accent
+$accent:           #c67139; // terracotta
+$accent-hover:     #b2622d;
+$accent-deep:      #8c491a;
+$accent-light:     #f6a06b; // icons on dark
+
+// Type
+$font-display: 'Caprasimo', Georgia, serif;
+$font-body:    'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+// Motion
+$ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+$ease-smooth:   cubic-bezier(0.32, 0.72, 0, 1);
+
+// Layout
+$max-width: 1240px;
+$radius-pill: 999px;
+$radius-card: 26px;
+$radius-panel: 32px;
+$radius-hero: 38px;
+
+// Breakpoints
+$bp-sm: 500px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+
+:root {
+  --cream: #{$cream};
+  --cream-deep: #{$cream-deep};
+  --cream-light: #{$cream-light};
+  --ink: #{$ink};
+  --ink-body: #{$ink-body};
+  --accent: #{$accent};
+  --green-darkest: #{$green-darkest};
+}
