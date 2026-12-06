@@ -42,7 +42,7 @@ export default function Experience({ onReady }) {
 
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={[1, 1]}
       gl={{ antialias: true, outputColorSpace: THREE.SRGBColorSpace, alpha: true }}
       camera={{ fov: 50, position: [0, 0.2, 1.8], near: 0.1, far: 100 }}
       onCreated={onReady}
