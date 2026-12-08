@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="footer__shell">
         <div className="footer__cols">
           <div className="footer__brand">
-            <img src="/imgs/design/logo.png" alt="Terla FMCG Ltd" />
+            <img src="/logo.svg" alt="Nostro" />
             <p>
               Fast-moving consumer goods, sourced and distributed. Nostro olive oil is our
               Portuguese line.

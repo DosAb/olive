@@ -21,7 +21,7 @@
     backdrop-filter: blur(14px);
     box-shadow: 0 1px 0 rgba(225, 238, 204, 0.14);
 
-    .nav__logo { height: 30px; }
+    .nav__logo { height: 46px; }
   }
 
   &__brand {
@@ -31,7 +31,9 @@
   }
 
   &__logo {
-    height: 38px;
+    // logo.svg carries padding for its drop shadow, so it needs more
+    // height than the old PNG to read at the same size.
+    height: 58px;
     width: auto;
     transition: height 240ms $ease-out-expo;
   }

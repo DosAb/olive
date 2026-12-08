@@ -14,7 +14,7 @@ export default function Nav() {
   return (
     <header className={`nav${stuck ? ' nav--stuck' : ''}`}>
       <a className="nav__brand" href="#hero" aria-label="Terla FMCG Ltd — home">
-        <img className="nav__logo" src="/imgs/design/logo.png" alt="Terla FMCG Ltd" />
+        <img className="nav__logo" src="/logo.svg" alt="Nostro" />
       </a>
 
       <nav className="nav__links" aria-label="Primary">
